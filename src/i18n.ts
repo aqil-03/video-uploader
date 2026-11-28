@@ -1,0 +1,296 @@
+import type { Lang } from './types'
+
+const dict = {
+  soundOn: { ms: 'Tutup bunyi', en: 'Mute sound' },
+  soundOff: { ms: 'Buka bunyi', en: 'Unmute sound' },
+  langLabel: { ms: 'Bahasa', en: 'Language' },
+
+  kicker: { ms: 'Tengok bezanya', en: 'See the difference' },
+  h1a: { ms: 'Upload video HD ke TT', en: 'Upload HD video to TT' },
+  h1b: { ms: 'dari 720p sampai', en: 'from 720p all the way to' },
+  h1c: { ms: 'tanpa pecah.', en: 'without the blur.' },
+  server: {
+    ms: 'Server up-to-date & sentiasa dipantau rapi',
+    en: 'Server up to date & closely monitored',
+  },
+  madeIn: { ms: 'Made in Malaysia', en: 'Made in Malaysia' },
+  tutTitle: { ms: 'Tengok tutorial (60 saat)', en: 'Watch the tutorial (60 sec)' },
+  tutSub: { ms: '8 langkah supaya video HD kat TT', en: '8 steps to keep your video HD on TT' },
+  proofTitle: { ms: 'Tengok bukti video kat TT', en: 'See real results on TT' },
+  proofSub: {
+    ms: '@kilatframe · hasil sebenar guna KilatFrame',
+    en: '@kilatframe · real results made with KilatFrame',
+  },
+  lede: {
+    ms: 'Pilih video, tekan proses, terus download. Video yang serasi di-remux tanpa encode, jadi size, HDR dan quality kekal macam asal. Pilih mod encode kalau nak tukar resolusi, fps atau codec. Semua diproses pada server setempat dengan FFmpeg.',
+    en: 'Pick a video, hit process, download. Compatible files are remuxed without re-encoding, so size, HDR and quality stay as recorded. Choose encode mode to change resolution, fps or codec. Everything runs on the local server with FFmpeg.',
+  },
+
+  ttNormal: { ms: 'TT biasa', en: 'TT normal' },
+  kfHd: { ms: 'KilatFrame HD', en: 'KilatFrame HD' },
+  before: { ms: 'Sebelum', en: 'Before' },
+  after: { ms: 'Selepas', en: 'After' },
+  blur: { ms: 'PECAH', en: 'BLURRY' },
+  compareHint: { ms: 'Tarik untuk banding', en: 'Drag to compare' },
+  pause: { ms: 'Jeda', en: 'Pause' },
+  play: { ms: 'Main', en: 'Play' },
+  hdChip: { ms: '1080p · 60 FPS', en: '1080p · 60 FPS' },
+
+  privateBadge: { ms: 'PRIVATE', en: 'PRIVATE' },
+  privateTitle: { ms: 'Instance peribadi', en: 'Private instance' },
+  privateLead: {
+    ms: 'Server ini untuk kegunaan sendiri. Semua ciri dibuka — tiada pelan, kod atau bayaran.',
+    en: 'This server is for personal use. Every feature is unlocked — no plans, codes or payments.',
+  },
+  privateF1: { ms: 'Upload sampai 10 GB setiap fail', en: 'Uploads up to 10 GB per file' },
+  privateF2: { ms: 'Proses 4K, 120 fps & HDR', en: 'Process 4K, 120 fps & HDR' },
+  privateF3: { ms: 'Tiada PRO, kod atau bayaran', en: 'No PRO, codes or payments' },
+  privateF4: { ms: 'Ulasan terus diterbitkan', en: 'Reviews publish instantly' },
+  privateFoot: {
+    ms: 'Semua pemprosesan berjalan pada server setempat dengan FFmpeg. Fail disimpan dalam folder data server.',
+    en: 'All processing runs on the local server with FFmpeg. Files are stored in the server data folder.',
+  },
+
+  tiktokTitle: { ms: 'TikTok', en: 'TikTok' },
+  tiktokConnect: { ms: 'Connect TikTok Account', en: 'Connect TikTok Account' },
+  tiktokConnectAnother: { ms: 'Connect another account', en: 'Connect another account' },
+  tiktokNoAccounts: {
+    ms: 'Belum ada akaun TikTok disambungkan.',
+    en: 'No TikTok account is connected yet.',
+  },
+  tiktokSelect: { ms: 'Akaun untuk upload', en: 'Upload account' },
+  tiktokReconnect: { ms: 'Sambung semula', en: 'Reconnect' },
+  tiktokRemove: { ms: 'Buang akaun', en: 'Remove account' },
+  tiktokRemoveConfirm: {
+    ms: 'Buang akaun TikTok ini dari server?',
+    en: 'Remove this TikTok account from the server?',
+  },
+  tiktokNeedsReauth: {
+    ms: 'Sambungan akaun ini sudah tamat. Sambung semula sebelum upload.',
+    en: 'This account connection expired. Reconnect it before uploading.',
+  },
+  tiktokMissingScope: {
+    ms: 'Akaun ini tiada kebenaran video.publish. Sambung semula dan benarkan publishing.',
+    en: 'This account is missing the video.publish permission. Reconnect and approve publishing.',
+  },
+  tiktokConnected: { ms: 'Akaun TikTok disambungkan.', en: 'TikTok account connected.' },
+  tiktokConnectFailed: { ms: 'Sambungan TikTok gagal.', en: 'TikTok connection failed.' },
+  tiktokNotConfigured: {
+    ms: 'TikTok API belum dikonfigurasi pada server ini.',
+    en: 'TikTok API is not configured on this server.',
+  },
+  tiktokSetup: {
+    ms: 'Tambah TIKTOK_CLIENT_KEY dan TIKTOK_CLIENT_SECRET dalam .env, kemudian daftarkan redirect URI ini dalam TikTok developer portal:',
+    en: 'Add TIKTOK_CLIENT_KEY and TIKTOK_CLIENT_SECRET to .env, then register this redirect URI in the TikTok developer portal:',
+  },
+  tiktokScopesNote: {
+    ms: 'Scope: user.info.basic, video.publish · guna TikTok Content Posting API rasmi.',
+    en: 'Scopes: user.info.basic, video.publish · uses the official TikTok Content Posting API.',
+  },
+  tiktokUploadButton: { ms: 'Upload ke TikTok', en: 'Upload to TikTok' },
+  tiktokUploadTitle: { ms: 'Upload ke TikTok', en: 'Upload to TikTok' },
+  tiktokUploadLead: {
+    ms: 'Hantar video yang sudah diproses ke akaun TikTok pilihan anda.',
+    en: 'Send the processed video to your chosen TikTok account.',
+  },
+  tiktokTitleLabel: { ms: 'Tajuk / kapsyen', en: 'Title / caption' },
+  tiktokTitlePlaceholder: { ms: 'Tulis kapsyen untuk video…', en: 'Write a caption for the video…' },
+  tiktokHashtagsLabel: { ms: 'Hashtag', en: 'Hashtags' },
+  tiktokHashtagsPlaceholder: { ms: '#fyp #tiktok #hd', en: '#fyp #tiktok #hd' },
+  tiktokPrivacyLabel: { ms: 'Siapa boleh tonton', en: 'Who can watch' },
+  tiktokPrivacyPublic: { ms: 'Semua orang', en: 'Everyone' },
+  tiktokPrivacyFriends: { ms: 'Rakan mutual', en: 'Mutual followers' },
+  tiktokPrivacyFollowers: { ms: 'Pengikut', en: 'Followers' },
+  tiktokPrivacyPrivate: { ms: 'Saya sahaja', en: 'Only me' },
+  tiktokUnauditedNote: {
+    ms: 'TikTok hanya benarkan app yang belum diaudit upload secara peribadi (Saya sahaja). Pilihan lain perlukan kelulusan TikTok.',
+    en: 'TikTok only allows unaudited apps to post privately (Only me). Other options require TikTok approval.',
+  },
+  tiktokSubmit: { ms: 'Terbitkan ke TikTok', en: 'Publish to TikTok' },
+  tiktokPreparing: { ms: 'Menyediakan upload…', en: 'Preparing upload…' },
+  tiktokUploading: { ms: 'Menghantar video ke TikTok…', en: 'Uploading video to TikTok…' },
+  tiktokProcessing: { ms: 'TikTok sedang memproses video…', en: 'TikTok is processing the video…' },
+  tiktokPublished: { ms: 'Berjaya diterbitkan ke TikTok!', en: 'Published to TikTok!' },
+  tiktokPublishedNote: {
+    ms: 'TikTok telah menerima video ini. Semak akaun anda untuk pengesahan.',
+    en: 'TikTok accepted this video. Check your account for confirmation.',
+  },
+  tiktokPublishId: { ms: 'Publish ID', en: 'Publish ID' },
+  tiktokFailed: { ms: 'Upload ke TikTok gagal.', en: 'TikTok upload failed.' },
+  tiktokChooseAccount: { ms: 'Pilih akaun TikTok dulu.', en: 'Choose a TikTok account first.' },
+  tiktokTitleRequired: { ms: 'Tambah tajuk/kapsyen dulu.', en: 'Add a title/caption first.' },
+  tiktokCharLimit: { ms: 'aksara', en: 'characters' },
+  tiktokConnectFirst: {
+    ms: 'Sambungkan akaun TikTok untuk mula upload.',
+    en: 'Connect a TikTok account to start uploading.',
+  },
+  tiktokRefresh: { ms: 'Muat semula', en: 'Refresh' },
+
+  srcLabel: { ms: 'Video asal', en: 'Source video' },
+  upHere: { ms: 'Upload video di sini', en: 'Upload your video here' },
+  upSub: {
+    ms: 'Semua saiz sampai 10 GB · 720p, 1080p, 4K, 60 atau 120fps',
+    en: 'Any size up to 10 GB · 720p, 1080p, 4K, 60 or 120fps',
+  },
+  pick: { ms: 'Pilih video', en: 'Choose video' },
+  sample: { ms: 'Cuba video contoh', en: 'Try a sample video' },
+  dropHint: {
+    ms: 'MP4, MOV, MKV, AVI, WEBM, M4V, TS, MTS, FLV, WMV, MPEG, MPG, 3GP · sampai 10 GB',
+    en: 'MP4, MOV, MKV, AVI, WEBM, M4V, TS, MTS, FLV, WMV, MPEG, MPG, 3GP · up to 10 GB',
+  },
+  dropOver: { ms: 'Lepaskan untuk pilih video', en: 'Drop to select your video' },
+  mFile: { ms: 'Fail', en: 'File' },
+  mRes: { ms: 'Resolusi', en: 'Resolution' },
+  mDur: { ms: 'Tempoh', en: 'Duration' },
+  mSize: { ms: 'Saiz', en: 'Size' },
+  change: { ms: 'Pilih video lain', en: 'Choose another video' },
+  sampleLoading: { ms: 'Menyediakan video contoh…', en: 'Preparing a sample video…' },
+  sampleFail: { ms: 'Tak dapat sediakan sampel dalam browser ni.', en: 'Could not prepare a sample in this browser.' },
+  uploading: { ms: 'Menghantar video ke server…', en: 'Uploading video to the server…' },
+  checking: { ms: 'Menyemak video…', en: 'Checking the video…' },
+  serverUpload: { ms: 'Muat naik', en: 'Server upload' },
+  uploadHint: {
+    ms: 'Jangan tutup tab ini semasa video dihantar.',
+    en: 'Keep this tab open while the video uploads.',
+  },
+  uploadFail: { ms: 'Upload gagal.', en: 'Upload failed.' },
+  processFail: { ms: 'Pemprosesan gagal. Cuba lagi.', en: 'Processing failed. Please try again.' },
+  processFailedTitle: { ms: 'Video tak dapat diproses', en: 'Video could not be processed' },
+
+  procLabel: { ms: 'Proses', en: 'Process' },
+  hdTitle: { ms: 'Mode TT HD on', en: 'TT HD mode on' },
+  hdText: {
+    ms: 'Fail disusun untuk TT: satu track video, satu track audio, moov di depan. Mod copy kekalkan codec, size, fps dan HDR asal; mod encode tukar resolusi atau fps.',
+    en: 'Files are packaged for TT: one video track, one audio track, moov up front. Copy mode keeps the original codec, size, fps and HDR; encode mode changes resolution or fps.',
+  },
+  modeLabel: { ms: 'Cara proses', en: 'Processing mode' },
+  modeCopy: { ms: 'Tanpa encode', en: 'No encode' },
+  modeEncode: { ms: 'Tukar resolusi / FPS', en: 'Change resolution / FPS' },
+  settings: { ms: 'Tetapan lanjutan', en: 'Advanced settings' },
+  resolution: { ms: 'Resolusi', en: 'Resolution' },
+  fps: { ms: 'Frame per saat', en: 'Frames per second' },
+  quality: { ms: 'Kualiti', en: 'Quality' },
+  qStd: { ms: 'Standard', en: 'Standard' },
+  qHi: { ms: 'Tinggi', en: 'High' },
+  qMax: { ms: 'Maksimum', en: 'Maximum' },
+  color: { ms: 'Warna', en: 'Color' },
+  sdr: { ms: 'Biasa (SDR)', en: 'Standard (SDR)' },
+  hdr: { ms: 'HDR', en: 'HDR' },
+  summaryDefault: {
+    ms: 'Kualiti asal · pilih video untuk lihat butiran',
+    en: 'Original quality · pick a video to see details',
+  },
+  goDisabled: { ms: 'Pilih video dulu', en: 'Pick a video first' },
+  go: { ms: 'Proses video', en: 'Process video' },
+  hdScore: { ms: 'Skor kesediaan HD', en: 'HD readiness score' },
+  hdReady: { ms: 'Sedia untuk TT', en: 'Ready for TT' },
+  hdAlmost: { ms: 'Boleh naik lagi', en: 'Can be improved' },
+  hdLow: { ms: 'Perlu perhatian', en: 'Needs attention' },
+
+  processing: { ms: 'Sedang diproses', en: 'Processing' },
+  keepOpen: {
+    ms: 'Biarkan halaman ini terbuka dan skrin menyala sehingga siap.',
+    en: 'Keep this page open and your screen awake until it finishes.',
+  },
+  cancel: { ms: 'Batal', en: 'Cancel' },
+  cancelled: { ms: 'Proses dibatalkan.', en: 'Processing cancelled.' },
+  stagePrep: { ms: 'Menyediakan…', en: 'Preparing…' },
+  stageScan: { ms: 'Membaca track video…', en: 'Reading video tracks…' },
+  stagePack: { ms: 'Menyusun semula untuk TT…', en: 'Repackaging for TT…' },
+  stageAudio: { ms: 'Menyelaraskan track audio…', en: 'Aligning audio tracks…' },
+  stageFinal: { ms: 'Memuktamadkan fail…', en: 'Finalising the file…' },
+  frameUnit: { ms: 'frame', en: 'frames' },
+
+  doneTitle: { ms: 'Video siap diproses!', en: 'Video processed!' },
+  doneText: { ms: 'Simpan video anda dan upload ke TT.', en: 'Save your video and upload it to TT.' },
+  saveGallery: { ms: '📲 Save ke galeri', en: '📲 Save to gallery' },
+  download: { ms: '📁 Save ke file', en: '📁 Save to file' },
+  resultLabel: { ms: 'Hasil', en: 'Result' },
+  outReady: { ms: 'Video dah siap!', en: 'Your video is ready!' },
+  outReadySub: {
+    ms: 'Pilih save ke galeri atau save ke file di bawah.',
+    en: 'Choose save to gallery or save to file below.',
+  },
+  newVideo: { ms: 'Proses video lain', en: 'Process another video' },
+  savedToast: { ms: 'Fail dimuat turun.', en: 'File downloaded.' },
+
+  afterDl: { ms: 'Lepas download', en: 'After download' },
+  guideTitle: { ms: 'Cara upload supaya video tak pecah', en: 'How to upload without losing quality' },
+  g1: {
+    ms: 'Jangan ubah fail. Jangan edit, potong, atau hantar video melalui WhatsApp/Telegram dahulu. Setiap kali fail diproses semula, kualiti jatuh.',
+    en: 'Do not alter the file. Avoid editing, trimming or sending it through WhatsApp/Telegram first. Every extra re-encode lowers quality.',
+  },
+  g2: {
+    ms: 'Upload guna TT web, bukan app TT. Upload melalui web kurang di-compress. Komputer: buka tiktok.com/upload guna Edge, Chrome atau Safari. Phone: buka Edge, tekan menu ⋯, pilih View desktop site.',
+    en: 'Upload via TT web, not the TT app. The web upload compresses less. Desktop: open tiktok.com/upload in Edge, Chrome or Safari. Phone: open Edge, tap ⋯, choose View desktop site.',
+  },
+  g3: {
+    ms: 'Log masuk akaun TT anda, kemudian pilih fail video yang dimuat turun dari KilatFrame.',
+    en: 'Log in to your TT account, then pick the video file downloaded from KilatFrame.',
+  },
+  g4: {
+    ms: 'On kan pilihan upload HD atau high quality kalau ada.',
+    en: 'Turn on the HD or high-quality upload option if it is offered.',
+  },
+  g5: {
+    ms: 'Jangan guna editor TT. Tambah teks, filter, muzik atau potong video dalam TT akan buat TT encode semula. Siapkan semua edit sebelum guna KilatFrame.',
+    en: 'Do not use the TT editor. Adding text, filters, music or trimming inside TT forces another encode. Finish every edit before using KilatFrame.',
+  },
+  g6: {
+    ms: 'Tetapkan "Who can watch" kepada Everyone, tulis kapsyen, dan tekan Post.',
+    en: 'Set "Who can watch" to Everyone, write your caption, then hit Post.',
+  },
+  guideHint: {
+    ms: 'Kalau terpaksa guna app TT, on kan "Upload HD" / "Allow high-quality uploads" kat screen post TT, dan off kan Data Saver.',
+    en: 'If you must use the TT app, turn on "Upload HD" / "Allow high-quality uploads" on the post screen and turn Data Saver off.',
+  },
+
+  rvLabel: { ms: 'Rating & ulasan', en: 'Rating & reviews' },
+  rvTitle: { ms: 'Apa kata pengguna KilatFrame', en: 'What KilatFrame users say' },
+  rvCount: { ms: 'ulasan', en: 'reviews' },
+  rvMore: { ms: 'Lihat lagi', en: 'See more' },
+  rvLess: { ms: 'Tunjuk kurang', en: 'Show less' },
+  rvFormTitle: { ms: 'Tulis ulasan anda', en: 'Write your review' },
+  rvName: { ms: 'Nama (pilihan)', en: 'Name (optional)' },
+  rvText: { ms: 'Komen anda tentang KilatFrame (maks 300 aksara)', en: 'Your thoughts on KilatFrame (max 300 characters)' },
+  rvSend: { ms: 'Hantar ulasan', en: 'Submit review' },
+  rvNote: {
+    ms: 'Ulasan terus disimpan dan dipaparkan pada peranti ini. Tiada semakan.',
+    en: 'Reviews are saved and shown immediately on this device. No moderation.',
+  },
+  rvThanks: { ms: 'Terima kasih! Ulasan anda sudah dipaparkan.', en: 'Thank you! Your review is now live.' },
+  rvNeedStars: { ms: 'Pilih rating bintang dulu.', en: 'Pick a star rating first.' },
+  rvNeedText: { ms: 'Tulis komen ringkas dulu.', en: 'Write a short comment first.' },
+  star: { ms: 'bintang', en: 'star' },
+
+  close: { ms: 'Tutup', en: 'Close' },
+
+  tutorialTitle: { ms: 'Tutorial 60 saat', en: '60-second tutorial' },
+  tutorialLead: {
+    ms: 'Ikut 6 langkah ni untuk pastikan video kekal HD lepas upload.',
+    en: 'Follow these 6 steps to keep your video HD after uploading.',
+  },
+  tutorialPlay: { ms: 'Main tutorial', en: 'Play tutorial' },
+  tutorialPlaying: { ms: 'Demo tutorial — tiada video sebenar.', en: 'Tutorial demo — no real video attached.' },
+
+  footer: {
+    ms: '© 2026 KilatFrame. Hak cipta terpelihara. Video dihantar ke server KilatFrame dan diproses dengan FFmpeg sebelum dimuat turun.',
+    en: '© 2026 KilatFrame. All rights reserved. Videos are uploaded to the KilatFrame server and processed with FFmpeg before download.',
+  },
+  footerDemo: {
+    ms: 'Instance peribadi · API dan pemprosesan berjalan pada server setempat',
+    en: 'Private instance · API and processing run on the local server',
+  },
+  terms: { ms: 'Terma Penggunaan', en: 'Terms of Use' },
+  refund: { ms: 'Polisi Refund', en: 'Refund Policy' },
+  privacy: { ms: 'Dasar Privasi', en: 'Privacy Policy' },
+  legalToast: { ms: 'Halaman dokumen demo.', en: 'Demo document page.' },
+
+  tabHint: { ms: 'Tip: tarik slider untuk banding kualiti.', en: 'Tip: drag the slider to compare quality.' },
+} as const
+
+export type StringKey = keyof typeof dict
+
+export function translate(key: StringKey, lang: Lang): string {
+  return dict[key][lang]
+}

@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terms of Service — KilatFrame</title>
+  <meta name="description" content="Terms of Service for KilatFrame, a private self-hosted video uploader for the operator's own TikTok accounts.">
+  <meta name="robots" content="index,follow">
+  <style>
+    :root {
+      --bg: #f7f4ef;
+      --card: #fffdf9;
+      --ink: #1c1917;
+      --body: #3b3531;
+      --muted: #6f665f;
+      --line: #e4dcd2;
+      --accent: #d93a22;
+      --accent-dark: #a92b17;
+      --highlight: #fff0b8;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(70rem 35rem at 95% -10%, rgba(255, 151, 112, .17), transparent 65%),
+        radial-gradient(55rem 30rem at -10% 0%, rgba(255, 202, 120, .18), transparent 60%),
+        var(--bg);
+      color: var(--body);
+      font: 16px/1.72 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent-dark); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--accent); }
+    .skip {
+      position: absolute; left: -999px; top: 8px; padding: 8px 12px;
+      background: var(--ink); color: #fff; border-radius: 8px; z-index: 99;
+    }
+    .skip:focus { left: 8px; }
+    .wrap { width: min(100% - 40px, 880px); margin-inline: auto; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      border-bottom: 1px solid var(--line);
+      background: rgba(247, 244, 239, .9);
+      backdrop-filter: blur(12px);
+    }
+    .head-inner {
+      min-height: 66px; display: flex; align-items: center;
+      justify-content: space-between; gap: 18px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--ink); font-weight: 800; letter-spacing: -.02em;
+      text-decoration: none; font-size: 17px;
+    }
+    .brand-mark {
+      display: grid; place-items: center; width: 28px; height: 28px;
+      border-radius: 9px; background: #141118; color: #ff6a4d;
+      font-size: 15px; line-height: 1; box-shadow: 0 6px 16px -8px #000;
+    }
+    nav { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    nav a {
+      color: var(--muted); font-size: 14px; font-weight: 650;
+      text-decoration: none; padding: 3px 0;
+    }
+    nav a:hover { color: var(--ink); }
+    nav a[aria-current="page"] { color: var(--ink); border-bottom: 2px solid var(--accent); }
+    main { padding: 46px 0 60px; }
+    .eyebrow {
+      margin: 0 0 8px; color: var(--accent-dark);
+      font: 700 11px/1.2 ui-monospace, SFMono-Regular, Consolas, monospace;
+      letter-spacing: .16em; text-transform: uppercase;
+    }
+    h1 {
+      margin: 0 0 8px; color: var(--ink);
+      font-size: clamp(32px, 6vw, 48px); line-height: 1.05; letter-spacing: -.035em;
+    }
+    .updated { margin: 0 0 26px; color: var(--muted); font-size: 13px; }
+    .notice {
+      margin: 26px 0 30px; padding: 16px 18px;
+      border-left: 4px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      background: linear-gradient(110deg, #fff4ee, #fffaf5);
+      color: #4a352c; font-size: 14.5px;
+    }
+    .notice strong { color: var(--ink); }
+    .toc {
+      margin: 26px 0 34px; padding: 16px 20px;
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 14px; font-size: 14px;
+    }
+    .toc b { display: block; margin-bottom: 6px; color: var(--ink); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+    .toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 30px; }
+    .toc li { margin: 3px 0; break-inside: avoid; }
+    .toc a { color: var(--ink); text-decoration: none; }
+    .toc a:hover { color: var(--accent-dark); text-decoration: underline; }
+    section { margin: 34px 0; }
+    h2 {
+      margin: 0 0 10px; color: var(--ink);
+      font-size: 23px; line-height: 1.25; letter-spacing: -.015em;
+      scroll-margin-top: 86px;
+    }
+    h3 { margin: 20px 0 6px; color: var(--ink); font-size: 16.5px; }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 8px 0 14px; padding-left: 23px; }
+    li + li { margin-top: 6px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 14px; padding: 18px 20px; margin: 16px 0;
+    }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+    table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; vertical-align: top; padding: 11px 13px; border-bottom: 1px solid var(--line); }
+    th { background: #f2ebe3; color: var(--ink); font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; }
+    tr:last-child td { border-bottom: 0; }
+    .fill { color: var(--ink); font-weight: 700; }
+    .note { color: var(--muted); font-size: 13.5px; }
+    .contact {
+      margin-top: 42px; padding: 22px 24px; border-radius: 16px;
+      background: #141118; color: #f3ede7;
+    }
+    .contact h2 { color: #fff; margin-bottom: 6px; }
+    .contact p { color: #d9cfc6; margin-bottom: 8px; }
+    .contact a { color: #ffb3a3; }
+    footer { border-top: 1px solid var(--line); padding: 26px 0 36px; color: var(--muted); font-size: 13px; }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--ink); text-decoration: underline; }
+    @media (max-width: 640px) {
+      .toc ol { columns: 1; }
+      .head-inner { align-items: flex-start; padding: 12px 0; flex-direction: column; gap: 8px; }
+      main { padding-top: 30px; }
+      nav { gap: 14px; }
+      table { font-size: 13px; }
+    }
+    @media print {
+      header, .toc, footer, .notice { display: none; }
+      body { background: #fff; font-size: 11.5pt; }
+      main { padding: 0; }
+      .wrap { width: 100%; }
+      a { color: inherit; text-decoration: none; }
+      section { break-inside: avoid-page; }
+      .contact { background: #fff; color: #000; border: 1px solid #bbb; }
+      .contact h2, .contact p { color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header>
+    <div class="wrap head-inner">
+      <a class="brand" href="./" aria-label="KilatFrame legal home">
+        <span class="brand-mark" aria-hidden="true">⚡</span>
+        KilatFrame
+      </a>
+      <nav aria-label="Legal pages">
+        <a href="terms.html" aria-current="page">Terms of Service</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="./">Legal home</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <p class="eyebrow">Legal · Terms</p>
+    <h1>Terms of Service</h1>
+    <p class="updated">Effective date: 28 November 2026 · Last updated: 28 November 2026</p>
+
+    <div class="notice">
+      <strong>Private, personal use only.</strong>
+      KilatFrame is a self-hosted tool used by a single operator to process videos and publish them to that
+      operator's own TikTok accounts. It is not a public service, does not offer sign-ups, and is not available
+      to third parties.
+    </div>
+
+    <div class="toc" aria-label="Contents">
+      <b>Contents</b>
+      <ol>
+        <li><a href="#operator">Operator and acceptance</a></li>
+        <li><a href="#service">The Service</a></li>
+        <li><a href="#eligibility">Eligibility and account ownership</a></li>
+        <li><a href="#tiktok">TikTok integration</a></li>
+        <li><a href="#content">Your content and permissions</a></li>
+        <li><a href="#acceptable-use">Acceptable use</a></li>
+        <li><a href="#third-parties">Third-party services</a></li>
+        <li><a href="#availability">Availability and changes</a></li>
+        <li><a href="#disclaimer">Disclaimer of warranties</a></li>
+        <li><a href="#liability">Limitation of liability</a></li>
+        <li><a href="#termination">Termination</a></li>
+        <li><a href="#ip">Intellectual property</a></li>
+        <li><a href="#law">Governing law</a></li>
+        <li><a href="#changes">Changes to these Terms</a></li>
+        <li><a href="#contact-terms">Contact</a></li>
+      </ol>
+    </div>
+
+    <section id="operator">
+      <h2>1. Operator and acceptance</h2>
+      <p>
+        KilatFrame (“the Service”, “the app”) is operated by
+        <span class="fill">[Your name or legal entity]</span> (“the Operator”, “I”, “me”, “my”).
+        These Terms of Service (“Terms”) govern the Operator's use of the Service and of these
+        legal pages.
+      </p>
+      <p>
+        By accessing or using the Service, you confirm that you have read, understood and agree to
+        these Terms. If you do not agree, do not use the Service. Because the Service is private,
+        “you” means the Operator or another person expressly authorised by the Operator to use it.
+      </p>
+      <p>
+        These Terms apply together with TikTok's own terms and policies. Where TikTok's terms apply
+        to your TikTok account or content, TikTok's terms control that relationship.
+      </p>
+    </section>
+
+    <section id="service">
+      <h2>2. The Service</h2>
+      <p>
+        KilatFrame accepts video files, processes them with FFmpeg on a self-hosted server, and can
+        publish the processed result to TikTok accounts connected by the Operator. Features include
+        video upload and conversion, TikTok OAuth account connection, and publishing with a title,
+        hashtags and privacy setting through the official TikTok Content Posting API.
+      </p>
+      <div class="card">
+        <p><strong>No public offering.</strong> The Service is not marketed or made available as a
+        public product. It has no customer accounts, subscriptions, payments or public registration.</p>
+        <p><strong>No payment.</strong> No fee is charged for the Service. There are no paid plans,
+        credits, or in-app purchases.</p>
+        <p><strong>No TikTok affiliation.</strong> The Service is an independent personal tool. It is
+        not affiliated with, endorsed by, or sponsored by TikTok or ByteDance.</p>
+      </div>
+    </section>
+
+    <section id="eligibility">
+      <h2>3. Eligibility and account ownership</h2>
+      <p>You may use the Service only if:</p>
+      <ul>
+        <li>you are at least 18 years old and legally able to enter into these Terms;</li>
+        <li>you own or control every TikTok account you connect, and you are authorised to publish to it;</li>
+        <li>you will comply with all applicable laws and with TikTok's terms, policies and Community Guidelines; and</li>
+        <li>you will not use the Service on behalf of, or to access the accounts of, any other person without their explicit permission.</li>
+      </ul>
+      <p>
+        The Service is intended for the Operator's own accounts. Connecting an account you do not own
+        or control is a material breach of these Terms.
+      </p>
+    </section>
+
+    <section id="tiktok">
+      <h2>4. TikTok integration</h2>
+      <p>
+        Account connection uses TikTok Login Kit and OAuth. Publishing uses the official TikTok
+        Content Posting API. The Service requests the <code>user.info.basic</code> and
+        <code>video.publish</code> scopes. It stores OAuth access and refresh tokens so it can publish
+        on your behalf until you disconnect the account or revoke access.
+      </p>
+      <ul>
+        <li>You authorise the Service to upload the video you select and publish it to the selected TikTok account with the title, hashtags and privacy level you choose.</li>
+        <li>TikTok may review, limit, reject, delay or remove a post. Publication is not guaranteed.</li>
+        <li>Privacy options depend on TikTok's rules and the approval status of the TikTok developer app. Unaudited apps may be restricted to private (“Only me”) posts.</li>
+        <li>TikTok may change or discontinue its APIs, scopes, limits or review requirements at any time. The Service may stop working until it is updated.</li>
+        <li>You must comply with TikTok's Terms of Service, Community Guidelines, Developer Terms and any content-disclosure requirements (for example, branded-content settings).</li>
+      </ul>
+    </section>
+
+    <section id="content">
+      <h2>5. Your content and permissions</h2>
+      <p>
+        You retain ownership of the videos and other content you upload. You grant the Operator a
+        limited, non-exclusive licence to store, process, convert, and transmit that content solely to
+        operate the Service and, when you request it, to deliver it to TikTok.
+      </p>
+      <p>You represent and warrant that:</p>
+      <ul>
+        <li>you own the content or have all necessary rights, licences and permissions to upload and publish it;</li>
+        <li>the content does not infringe copyright, trademark, privacy, publicity or other rights;</li>
+        <li>the content complies with applicable law and TikTok's rules; and</li>
+        <li>you have consent from any identifiable person featured in the content where required.</li>
+      </ul>
+      <p>
+        The Operator does not claim ownership of your videos. The Operator may delete stored files at
+        any time to manage disk space or security.
+      </p>
+    </section>
+
+    <section id="acceptable-use">
+      <h2>6. Acceptable use</h2>
+      <p>You must not use the Service to:</p>
+      <ul>
+        <li>upload or publish content that is illegal, infringing, hateful, harassing, fraudulent, or sexually exploitative of minors;</li>
+        <li>publish spam, deceptive content, malware, or content that violates TikTok's Community Guidelines;</li>
+        <li>access TikTok accounts you do not own or control;</li>
+        <li>circumvent TikTok rate limits, review processes, privacy restrictions or technical protections;</li>
+        <li>probe, disrupt, overload or gain unauthorised access to the server, its data, or other systems;</li>
+        <li>use the Service for commercial resale or as a public posting service for third parties; or</li>
+        <li>violate any applicable law, including privacy, copyright and export-control laws.</li>
+      </ul>
+      <p>
+        The Operator may suspend or stop the Service, delete content, or disconnect accounts to
+        prevent abuse, protect security, or comply with law or platform requirements.
+      </p>
+    </section>
+
+    <section id="third-parties">
+      <h2>7. Third-party services</h2>
+      <p>
+        The Service depends on third-party services, including TikTok (OAuth and Content Posting API)
+        and the hosting provider for these legal pages and, if applicable, the self-hosted server.
+        Those services have their own terms and privacy policies. The Operator does not control them
+        and is not responsible for their availability, decisions, content moderation or data practices.
+      </p>
+      <ul>
+        <li><a href="https://www.tiktok.com/legal/page/row/terms-of-service/en" rel="noopener noreferrer">TikTok Terms of Service</a></li>
+        <li><a href="https://www.tiktok.com/legal/page/row/privacy-policy/en" rel="noopener noreferrer">TikTok Privacy Policy</a></li>
+        <li><a href="https://developers.tiktok.com/" rel="noopener noreferrer">TikTok Developer Platform</a></li>
+        <li><a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" rel="noopener noreferrer">GitHub Privacy Statement</a> (for GitHub Pages hosting of these pages)</li>
+      </ul>
+    </section>
+
+    <section id="availability">
+      <h2>8. Availability and changes</h2>
+      <p>
+        The Service is provided on a best-effort, private basis. It may be unavailable, interrupted,
+        or changed without notice, including for maintenance, security, disk-space limits, TikTok API
+        changes, or technical failures. No service level, uptime or data-retention guarantee is made.
+      </p>
+      <p>
+        The Operator may modify, suspend or discontinue any part of the Service at any time. The
+        Operator may also update these Terms as described in section 14.
+      </p>
+    </section>
+
+    <section id="disclaimer">
+      <h2>9. Disclaimer of warranties</h2>
+      <p>
+        To the maximum extent permitted by law, the Service is provided <strong>“as is”</strong> and
+        <strong>“as available”</strong>, without warranties of any kind, whether express, implied or
+        statutory, including warranties of merchantability, fitness for a particular purpose,
+        non-infringement, accuracy, reliability, or uninterrupted or error-free operation.
+      </p>
+      <p>
+        The Operator does not warrant that videos will be processed without errors, that TikTok will
+        accept or publish any video, that a post will remain available, or that data will never be lost.
+        You are responsible for keeping your own copies of important videos.
+      </p>
+    </section>
+
+    <section id="liability">
+      <h2>10. Limitation of liability</h2>
+      <p>
+        To the maximum extent permitted by law, the Operator will not be liable for any indirect,
+        incidental, special, consequential, exemplary or punitive damages, or for any loss of profits,
+        revenue, data, content, goodwill, followers, reach, or business opportunity, arising out of or
+        relating to the Service, even if advised of the possibility of such damages.
+      </p>
+      <p>
+        To the maximum extent permitted by law, the Operator's total aggregate liability for all claims
+        relating to the Service will not exceed the greater of (a) the amount you paid to use the
+        Service (which is zero), or (b) the minimum amount required by applicable law.
+      </p>
+      <p class="note">
+        Some jurisdictions do not allow certain exclusions or limitations. In those jurisdictions,
+        the exclusions and limitations above apply only to the maximum extent permitted by law.
+      </p>
+    </section>
+
+    <section id="termination">
+      <h2>11. Termination</h2>
+      <p>
+        You may stop using the Service at any time. To disconnect a TikTok account, use the account
+        controls in the app and/or revoke the app's access in TikTok's settings. To delete stored
+        videos and records, remove them from the app or delete the server's data directory.
+      </p>
+      <p>
+        The Operator may suspend or terminate access immediately if these Terms are breached, if
+        required by law or TikTok, or if continuing would create a security or legal risk. Sections
+        that by their nature should survive termination (including content permissions, disclaimers,
+        liability limits and governing law) will survive.
+      </p>
+    </section>
+
+    <section id="ip">
+      <h2>12. Intellectual property</h2>
+      <p>
+        The Service's software, design, text and original assets are owned by the Operator or used
+        with permission and are protected by applicable intellectual-property laws. These Terms do
+        not grant you any right to copy, redistribute, sublicense or create derivative works from the
+        Service except as permitted by law or with prior written permission.
+      </p>
+      <p>
+        TikTok, the TikTok logo and related marks are trademarks of TikTok or its affiliates. They
+        are used only to describe the integration. No endorsement or partnership is implied.
+      </p>
+    </section>
+
+    <section id="law">
+      <h2>13. Governing law and disputes</h2>
+      <p>
+        These Terms are governed by the laws of <span class="fill">[your jurisdiction, e.g. Malaysia]</span>,
+        without regard to conflict-of-law rules. Any dispute arising from these Terms or the Service
+        will be subject to the exclusive jurisdiction of the courts of that jurisdiction, unless
+        applicable law requires otherwise.
+      </p>
+      <p>
+        Before starting formal proceedings, please contact the Operator so the issue can be resolved
+        informally.
+      </p>
+    </section>
+
+    <section id="changes">
+      <h2>14. Changes to these Terms</h2>
+      <p>
+        These Terms may be updated from time to time. The “Last updated” date at the top will change,
+        and the revised Terms will be posted on this page. Continued use of the Service after an update
+        means you accept the revised Terms. If you do not agree, stop using the Service and disconnect
+        any connected TikTok accounts.
+      </p>
+    </section>
+
+    <div class="contact" id="contact-terms">
+      <h2>15. Contact</h2>
+      <p>Questions about these Terms or the Service:</p>
+      <p><strong>Operator:</strong> <span class="fill">[Your name or legal entity]</span><br>
+         <strong>Email:</strong> <a href="mailto:your-email@example.com">[your-email@example.com]</a></p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© 2026 KilatFrame. Private, self-hosted application.</span>
+      <span class="footer-links">
+        <a href="terms.html">Terms of Service</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="./">Legal home</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>

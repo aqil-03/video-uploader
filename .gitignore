@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.capture/
+server/data/
+.env
+.env.local
+*.log

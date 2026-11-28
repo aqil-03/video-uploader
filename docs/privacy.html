@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — KilatFrame</title>
+  <meta name="description" content="Privacy Policy for KilatFrame, a private self-hosted video uploader that publishes to the operator's own TikTok accounts.">
+  <meta name="robots" content="index,follow">
+  <style>
+    :root {
+      --bg: #f7f4ef;
+      --card: #fffdf9;
+      --ink: #1c1917;
+      --body: #3b3531;
+      --muted: #6f665f;
+      --line: #e4dcd2;
+      --accent: #d93a22;
+      --accent-dark: #a92b17;
+      --highlight: #fff0b8;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(70rem 35rem at 95% -10%, rgba(255, 151, 112, .17), transparent 65%),
+        radial-gradient(55rem 30rem at -10% 0%, rgba(255, 202, 120, .18), transparent 60%),
+        var(--bg);
+      color: var(--body);
+      font: 16px/1.72 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent-dark); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--accent); }
+    .skip {
+      position: absolute; left: -999px; top: 8px; padding: 8px 12px;
+      background: var(--ink); color: #fff; border-radius: 8px; z-index: 99;
+    }
+    .skip:focus { left: 8px; }
+    .wrap { width: min(100% - 40px, 880px); margin-inline: auto; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      border-bottom: 1px solid var(--line);
+      background: rgba(247, 244, 239, .9);
+      backdrop-filter: blur(12px);
+    }
+    .head-inner {
+      min-height: 66px; display: flex; align-items: center;
+      justify-content: space-between; gap: 18px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--ink); font-weight: 800; letter-spacing: -.02em;
+      text-decoration: none; font-size: 17px;
+    }
+    .brand-mark {
+      display: grid; place-items: center; width: 28px; height: 28px;
+      border-radius: 9px; background: #141118; color: #ff6a4d;
+      font-size: 15px; line-height: 1; box-shadow: 0 6px 16px -8px #000;
+    }
+    nav { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    nav a {
+      color: var(--muted); font-size: 14px; font-weight: 650;
+      text-decoration: none; padding: 3px 0;
+    }
+    nav a:hover { color: var(--ink); }
+    nav a[aria-current="page"] { color: var(--ink); border-bottom: 2px solid var(--accent); }
+    main { padding: 46px 0 60px; }
+    .eyebrow {
+      margin: 0 0 8px; color: var(--accent-dark);
+      font: 700 11px/1.2 ui-monospace, SFMono-Regular, Consolas, monospace;
+      letter-spacing: .16em; text-transform: uppercase;
+    }
+    h1 {
+      margin: 0 0 8px; color: var(--ink);
+      font-size: clamp(32px, 6vw, 48px); line-height: 1.05; letter-spacing: -.035em;
+    }
+    .updated { margin: 0 0 26px; color: var(--muted); font-size: 13px; }
+    .notice {
+      margin: 26px 0 30px; padding: 16px 18px;
+      border-left: 4px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      background: linear-gradient(110deg, #fff4ee, #fffaf5);
+      color: #4a352c; font-size: 14.5px;
+    }
+    .notice strong { color: var(--ink); }
+    .toc {
+      margin: 26px 0 34px; padding: 16px 20px;
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 14px; font-size: 14px;
+    }
+    .toc b { display: block; margin-bottom: 6px; color: var(--ink); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+    .toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 30px; }
+    .toc li { margin: 3px 0; break-inside: avoid; }
+    .toc a { color: var(--ink); text-decoration: none; }
+    .toc a:hover { color: var(--accent-dark); text-decoration: underline; }
+    section { margin: 34px 0; }
+    h2 {
+      margin: 0 0 10px; color: var(--ink);
+      font-size: 23px; line-height: 1.25; letter-spacing: -.015em;
+      scroll-margin-top: 86px;
+    }
+    h3 { margin: 20px 0 6px; color: var(--ink); font-size: 16.5px; }
+    p { margin: 0 0 12px; }
+    ul, ol { margin: 8px 0 14px; padding-left: 23px; }
+    li + li { margin-top: 6px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 14px; padding: 18px 20px; margin: 16px 0;
+    }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+    table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; vertical-align: top; padding: 11px 13px; border-bottom: 1px solid var(--line); }
+    th { background: #f2ebe3; color: var(--ink); font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; }
+    tr:last-child td { border-bottom: 0; }
+    .fill { color: var(--ink); font-weight: 700; }
+    .note { color: var(--muted); font-size: 13.5px; }
+    .contact {
+      margin-top: 42px; padding: 22px 24px; border-radius: 16px;
+      background: #141118; color: #f3ede7;
+    }
+    .contact h2 { color: #fff; margin-bottom: 6px; }
+    .contact p { color: #d9cfc6; margin-bottom: 8px; }
+    .contact a { color: #ffb3a3; }
+    footer { border-top: 1px solid var(--line); padding: 26px 0 36px; color: var(--muted); font-size: 13px; }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--ink); text-decoration: underline; }
+    @media (max-width: 640px) {
+      .toc ol { columns: 1; }
+      .head-inner { align-items: flex-start; padding: 12px 0; flex-direction: column; gap: 8px; }
+      main { padding-top: 30px; }
+      nav { gap: 14px; }
+      table { font-size: 13px; }
+    }
+    @media print {
+      header, .toc, footer, .notice { display: none; }
+      body { background: #fff; font-size: 11.5pt; }
+      main { padding: 0; }
+      .wrap { width: 100%; }
+      a { color: inherit; text-decoration: none; }
+      section { break-inside: avoid-page; }
+      .contact { background: #fff; color: #000; border: 1px solid #bbb; }
+      .contact h2, .contact p { color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header>
+    <div class="wrap head-inner">
+      <a class="brand" href="./" aria-label="KilatFrame legal home">
+        <span class="brand-mark" aria-hidden="true">⚡</span>
+        KilatFrame
+      </a>
+      <nav aria-label="Legal pages">
+        <a href="terms.html">Terms of Service</a>
+        <a href="privacy.html" aria-current="page">Privacy Policy</a>
+        <a href="./">Legal home</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <p class="eyebrow">Legal · Privacy</p>
+    <h1>Privacy Policy</h1>
+    <p class="updated">Effective date: 28 November 2026 · Last updated: 28 November 2026</p>
+
+    <div class="notice">
+      <strong>Private use only.</strong>
+      KilatFrame is a self-hosted application used by one operator to process videos and publish them
+      to the operator's own TikTok accounts. It is not a public service and does not create accounts
+      for, or collect data from, members of the public.
+    </div>
+
+    <div class="toc" aria-label="Contents">
+      <b>Contents</b>
+      <ol>
+        <li><a href="#scope">Scope and who is responsible</a></li>
+        <li><a href="#data">Data we process</a></li>
+        <li><a href="#use">How we use data</a></li>
+        <li><a href="#basis">Legal bases</a></li>
+        <li><a href="#tiktok-data">TikTok API data</a></li>
+        <li><a href="#sharing">Sharing and no sale</a></li>
+        <li><a href="#storage">Cookies and local storage</a></li>
+        <li><a href="#retention">Retention</a></li>
+        <li><a href="#security">Security</a></li>
+        <li><a href="#rights">Your rights and choices</a></li>
+        <li><a href="#deletion">How to delete your data</a></li>
+        <li><a href="#children">Children</a></li>
+        <li><a href="#transfers">International transfers</a></li>
+        <li><a href="#third-parties">Third-party services</a></li>
+        <li><a href="#changes">Changes to this policy</a></li>
+        <li><a href="#contact-privacy">Contact</a></li>
+      </ol>
+    </div>
+
+    <section id="scope">
+      <h2>1. Scope and who is responsible</h2>
+      <p>
+        This Privacy Policy explains how <span class="fill">[Your name or legal entity]</span>
+        (“the Operator”, “I”, “me”, “my”) handles information in connection with KilatFrame
+        (“the Service”), a private, self-hosted video processing and TikTok publishing tool.
+      </p>
+      <p>
+        The Service is not offered to the public. It processes the Operator's own video files and
+        connects only to TikTok accounts owned or controlled by the Operator. The Operator is the
+        data controller for the information described below, except where TikTok or a hosting
+        provider acts as an independent controller (see section 14).
+      </p>
+      <p>
+        These legal pages are static files hosted on GitHub Pages. They do not contain analytics,
+        advertising pixels or tracking scripts.
+      </p>
+    </section>
+
+    <section id="data">
+      <h2>2. Data we process</h2>
+      <p>
+        Because the Service is for personal use, the information processed is primarily the
+        Operator's own account and content data. We do not collect information about viewers,
+        followers or other TikTok users.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Examples</th>
+              <th>Source and purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>TikTok account profile</td>
+              <td>Open ID, union ID, display name, username, avatar URL, granted scopes, token expiry.</td>
+              <td>Received from TikTok after you authorise the app. Used to show connected accounts and select where to publish.</td>
+            </tr>
+            <tr>
+              <td>OAuth credentials</td>
+              <td>Access token and refresh token.</td>
+              <td>Issued by TikTok. Encrypted at rest and used only to call TikTok APIs on your behalf.</td>
+            </tr>
+            <tr>
+              <td>Video files</td>
+              <td>Original upload, processed output, filename, size, duration, resolution, frame rate, codecs and processing settings.</td>
+              <td>Provided by you. Stored on the self-hosted server for processing, preview and manual download/publishing.</td>
+            </tr>
+            <tr>
+              <td>Publishing data</td>
+              <td>Title/caption, hashtags, selected privacy level, TikTok publish ID, post IDs, processing status and failure reasons.</td>
+              <td>Provided by you or returned by TikTok. Used to publish and report the result.</td>
+            </tr>
+            <tr>
+              <td>Diagnostic logs</td>
+              <td>Job timestamps, FFmpeg commands/errors, output validation, TikTok API status/error codes. No OAuth tokens.</td>
+              <td>Generated by the server to diagnose processing and publishing failures.</td>
+            </tr>
+            <tr>
+              <td>Browser storage</td>
+              <td>Language preference, selected TikTok account ID, local reviews.</td>
+              <td>Stored in your browser's <code>localStorage</code>. Not sent to third parties.</td>
+            </tr>
+            <tr>
+              <td>Technical request logs</td>
+              <td>IP address, user agent, requested URL and timestamp, if logging is enabled by the server or hosting provider.</td>
+              <td>Generated automatically for security, troubleshooting and abuse prevention.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        We do not intentionally collect special-category data, payment data, contacts, precise
+        location, advertising identifiers, or biometric data. Do not upload videos containing such
+        information unless you have the legal right to do so.
+      </p>
+    </section>
+
+    <section id="use">
+      <h2>3. How we use data</h2>
+      <ul>
+        <li>to receive, store and process the videos you upload;</li>
+        <li>to authenticate with TikTok and display connected accounts;</li>
+        <li>to publish the selected video to the selected TikTok account with your chosen title, hashtags and privacy setting;</li>
+        <li>to report processing and publishing progress and errors;</li>
+        <li>to maintain security, prevent abuse, debug failures and comply with legal obligations; and</li>
+        <li>to manage storage and delete data when you ask or when it is no longer needed.</li>
+      </ul>
+      <p>
+        We do <strong>not</strong> sell personal data, use it for advertising or profiling, share it
+        with data brokers, or use your videos to train machine-learning models.
+      </p>
+    </section>
+
+    <section id="basis">
+      <h2>4. Legal bases</h2>
+      <p>Where data-protection law (such as the GDPR or UK GDPR) applies, we rely on:</p>
+      <ul>
+        <li><strong>Consent</strong> — when you connect a TikTok account and authorise publishing. You can withdraw consent by disconnecting the account.</li>
+        <li><strong>Performance of your request</strong> — processing and uploading the videos you choose.</li>
+        <li><strong>Legitimate interests</strong> — keeping the Service secure, diagnosing failures, and preventing abuse.</li>
+        <li><strong>Legal obligations</strong> — retaining or disclosing information where required by law.</li>
+      </ul>
+      <p class="note">
+        Because the Service is private and used only by its operator, some data-protection frameworks
+        may not apply in the same way as they would to a public service. This section is provided for
+        transparency and platform-review purposes.
+      </p>
+    </section>
+
+    <section id="tiktok-data">
+      <h2>5. TikTok API data</h2>
+      <p>
+        The Service uses TikTok Login Kit and the official TikTok Content Posting API. TikTok data is
+        used only to:
+      </p>
+      <ul>
+        <li>identify and display the TikTok accounts you connect;</li>
+        <li>upload and publish the specific video you select;</li>
+        <li>check the status of that publish request; and</li>
+        <li>maintain the connection until you disconnect or revoke it.</li>
+      </ul>
+      <p>
+        We do not use TikTok data for advertising, profiling, surveillance, resale, or any purpose
+        unrelated to the publishing action you request. We do not access other TikTok users' data.
+        TikTok's own handling of your data is governed by TikTok's Privacy Policy and terms.
+      </p>
+    </section>
+
+    <section id="sharing">
+      <h2>6. Sharing and no sale</h2>
+      <p>We do not sell or rent personal data. Information may be shared only:</p>
+      <ul>
+        <li><strong>with TikTok</strong> when you choose to publish a video, including the video file, title, hashtags, privacy setting and the OAuth token needed for that request;</li>
+        <li><strong>with hosting/infrastructure providers</strong> that store or transmit the Service, under their own terms and security controls;</li>
+        <li><strong>with GitHub</strong> as the host of these static legal pages, which may log requests as described in GitHub's Privacy Statement;</li>
+        <li><strong>when required by law</strong>, legal process, or to protect rights, safety and security; or</li>
+        <li><strong>with your direction or consent</strong>.</li>
+      </ul>
+      <p>
+        The Service does not include third-party analytics, advertising networks, social plugins or
+        tracking pixels.
+      </p>
+    </section>
+
+    <section id="storage">
+      <h2>7. Cookies and local storage</h2>
+      <p>
+        The Service does not use advertising or analytics cookies. The web app uses browser
+        <code>localStorage</code> to remember:
+      </p>
+      <ul>
+        <li>your language preference;</li>
+        <li>the ID of the TikTok account you last selected; and</li>
+        <li>reviews you write in the app.</li>
+      </ul>
+      <p>
+        This information stays in your browser until you clear site data. It is not sent to TikTok or
+        used for tracking. The static legal pages hosted on GitHub Pages do not set cookies.
+      </p>
+    </section>
+
+    <section id="retention">
+      <h2>8. Retention</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Data</th><th>Retention</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>OAuth access/refresh tokens and account profile</td><td>Until you remove the account in the app, revoke access in TikTok, or delete the server's TikTok data store.</td></tr>
+            <tr><td>Uploaded videos and processed outputs</td><td>Until you delete the video/record, reset the uploader, or delete the server's data directory. No automatic expiry is guaranteed.</td></tr>
+            <tr><td>Video metadata, publish records and job logs</td><td>Until manually deleted or the data directory is removed. Logs are kept for troubleshooting and security.</td></tr>
+            <tr><td>Browser local storage</td><td>Until you clear it in your browser or remove the site's data.</td></tr>
+            <tr><td>Hosting/provider request logs</td><td>According to the relevant hosting provider's retention policy.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        When data is no longer needed, it should be deleted. Backup copies, if any, are deleted within
+        a reasonable period consistent with the backup cycle.
+      </p>
+    </section>
+
+    <section id="security">
+      <h2>9. Security</h2>
+      <p>We take reasonable technical and organisational measures, including:</p>
+      <ul>
+        <li>encrypting TikTok access and refresh tokens at rest with AES-256-GCM;</li>
+        <li>storing the encryption key in a server-side environment variable or a restricted-permission key file, never in the browser;</li>
+        <li>restricting the account store and key file to the server process (file permissions where supported);</li>
+        <li>keeping OAuth tokens out of API responses, client-side code and application logs;</li>
+        <li>validating OAuth state values and using one-time, time-limited authorisation requests; and</li>
+        <li>recommending HTTPS and access restrictions (such as localhost-only binding or a private network) for the self-hosted server.</li>
+      </ul>
+      <p>
+        No method of transmission or storage is completely secure. We cannot guarantee absolute
+        security, and you use the Service at your own risk. If you believe an account or token has been
+        compromised, disconnect the account, revoke access in TikTok's settings, rotate the encryption
+        key, and contact the Operator.
+      </p>
+    </section>
+
+    <section id="rights">
+      <h2>10. Your rights and choices</h2>
+      <p>Where applicable law grants them, you may have the right to:</p>
+      <ul>
+        <li>access the personal data we hold about you;</li>
+        <li>correct inaccurate information;</li>
+        <li>delete your data;</li>
+        <li>restrict or object to certain processing;</li>
+        <li>withdraw consent (for example, by disconnecting TikTok);</li>
+        <li>receive a copy of your data in a portable format; and</li>
+        <li>lodge a complaint with your local data-protection authority.</li>
+      </ul>
+      <p>
+        Because the Service is private, the Operator is usually the only data subject. Requests can be
+        made using the contact details below. We aim to respond within 30 days, subject to legal
+        requirements.
+      </p>
+    </section>
+
+    <section id="deletion">
+      <h2>11. How to delete your data</h2>
+      <ol>
+        <li><strong>Disconnect TikTok:</strong> in the app's TikTok account card, choose “Remove account”. This deletes the encrypted access/refresh tokens and attempts to revoke the token with TikTok.</li>
+        <li><strong>Revoke at TikTok:</strong> open TikTok → Settings and privacy → Security &amp; permissions → Manage app permissions (wording may vary), and remove KilatFrame's access.</li>
+        <li><strong>Delete videos:</strong> remove the video from the app, or delete the corresponding files and records from the server's data directory. This removes originals, processed outputs and metadata.</li>
+        <li><strong>Delete logs:</strong> remove the server's log files and any TikTok publish logs.</li>
+        <li><strong>Clear browser data:</strong> clear <code>localStorage</code>/site data for the app to remove language, account-selection and review data.</li>
+        <li><strong>Contact:</strong> email the Operator to request deletion of any remaining records or backups.</li>
+      </ol>
+      <p class="note">
+        Deleting data from the Service does not delete posts already published to TikTok. Delete those
+        in the TikTok app or on TikTok's website. TikTok retains data under its own policy.
+      </p>
+    </section>
+
+    <section id="children">
+      <h2>12. Children</h2>
+      <p>
+        The Service is intended only for adults aged 18 or older and is not directed to children. We
+        do not knowingly collect personal data from children. If you believe a child's data has been
+        processed, contact the Operator so it can be deleted.
+      </p>
+    </section>
+
+    <section id="transfers">
+      <h2>13. International transfers</h2>
+      <p>
+        The self-hosted server may be located in the Operator's country. TikTok and GitHub operate
+        globally and may process data in other countries under their own safeguards and policies.
+        By connecting TikTok or visiting these GitHub Pages, you acknowledge those transfers as
+        described by the relevant provider.
+      </p>
+    </section>
+
+    <section id="third-parties">
+      <h2>14. Third-party services</h2>
+      <p>
+        TikTok and GitHub are independent third parties with their own privacy practices. This policy
+        does not cover their handling of data. Please review:
+      </p>
+      <ul>
+        <li><a href="https://www.tiktok.com/legal/page/row/privacy-policy/en" rel="noopener noreferrer">TikTok Privacy Policy</a></li>
+        <li><a href="https://www.tiktok.com/legal/page/row/terms-of-service/en" rel="noopener noreferrer">TikTok Terms of Service</a></li>
+        <li><a href="https://developers.tiktok.com/" rel="noopener noreferrer">TikTok Developer Platform</a></li>
+        <li><a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" rel="noopener noreferrer">GitHub Privacy Statement</a></li>
+      </ul>
+    </section>
+
+    <section id="changes">
+      <h2>15. Changes to this policy</h2>
+      <p>
+        This Privacy Policy may be updated to reflect changes to the Service, TikTok's APIs, or legal
+        requirements. The “Last updated” date at the top will change, and the revised policy will be
+        posted on this page. Material changes should be reviewed before continuing to use the Service.
+      </p>
+    </section>
+
+    <div class="contact" id="contact-privacy">
+      <h2>16. Contact</h2>
+      <p>Privacy questions, access requests or deletion requests:</p>
+      <p><strong>Operator:</strong> <span class="fill">[Your name or legal entity]</span><br>
+         <strong>Email:</strong> <a href="mailto:your-email@example.com">[your-email@example.com]</a></p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© 2026 KilatFrame. Private, self-hosted application.</span>
+      <span class="footer-links">
+        <a href="terms.html">Terms of Service</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="./">Legal home</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>
